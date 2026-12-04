@@ -470,7 +470,7 @@ def test_a_redo_after_a_crash_before_the_complete_mark_recomputes_hallways(
     monkeypatch.setattr(
         convo_miner,
         "_compute_hallways_for_wing_safe",
-        lambda wing, collection, filed, config=None: hallways.append(filed),
+        lambda wing, collection, filed, config=None, **kw: hallways.append(filed),
     )
     scans.clear()
     mine_convos(str(source), palace_path, wing=WING)

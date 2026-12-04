@@ -294,8 +294,8 @@ def test_a_touched_transcript_remines_without_a_single_palace_write(convo, monke
     monkeypatch.setattr(
         convo_miner,
         "_compute_hallways_for_wing_safe",
-        lambda wing, collection, filed, config=None: (
-            hallways.append(filed) or real_hallways(wing, collection, filed, config=config)
+        lambda wing, collection, filed, config=None, **kw: (
+            hallways.append(filed) or real_hallways(wing, collection, filed, config=config, **kw)
         ),
     )
     serial = palace_write_serial()
@@ -587,7 +587,7 @@ def test_a_prune_only_convo_remine_still_recomputes_hallways(convo, monkeypatch)
     monkeypatch.setattr(
         convo_miner,
         "_compute_hallways_for_wing_safe",
-        lambda wing, collection, filed, config=None: hallways.append(filed),
+        lambda wing, collection, filed, config=None, **kw: hallways.append(filed),
     )
     mine()
 
@@ -1040,7 +1040,7 @@ def test_a_convo_mine_finishing_a_killed_pass_recomputes_hallways(convo, monkeyp
     monkeypatch.setattr(
         convo_miner,
         "_compute_hallways_for_wing_safe",
-        lambda wing, collection, filed, config=None: hallways.append(filed),
+        lambda wing, collection, filed, config=None, **kw: hallways.append(filed),
     )
     spy = _WriteSpy(monkeypatch, get_collection(palace))
     mine()
